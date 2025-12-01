@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Lesson 4 - Rotation</title>
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+
+  <script>
+    AFRAME.registerComponent('spin', {
+      schema: { speed: { type: 'number', default: 20 }},
+      tick: function (t, dt) {
+        this.el.object3D.rotation.y += this.data.speed * (dt/1000);
+      }
+    });
+  </script>
+</head>
+<body>
+  <a-scene>
+    <a-entity camera position="0 1.6 4"></a-entity>
+
+    <a-box position="-1 1 -3" rotation="0 45 0" color="#4CC3D9"></a-box>
+
+    <a-entity position="1 1 -3" spin="speed: 20">
+      <a-box color="#EF2D5E"></a-box>
+    </a-entity>
+  </a-scene>
+</body>
+</html>

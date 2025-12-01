@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Lesson 8 - Components</title>
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+
+  <script>
+    AFRAME.registerComponent('spin', {
+      schema: { speed: { default: 40 }},
+      tick: function (t, dt) {
+        this.el.object3D.rotation.y += this.data.speed * (dt/1000);
+      }
+    });
+  </script>
+</head>
+<body>
+  <a-scene>
+    <a-entity camera position="0 1.6 4"></a-entity>
+
+    <a-sky src="08/assets/L10-img-background.jpg"></a-sky>
+
+    <a-entity geometry="primitive: box; depth:1; height:1; width:1"
+              material="color: #EF2D5E"
+              position="0 1 -3"
+              spin="speed: 40">
+    </a-entity>
+  </a-scene>
+</body>
+</html>
